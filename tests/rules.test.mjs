@@ -204,7 +204,8 @@ const T = [
   ['mon9', 'Pause laufende Woche 2 (bis Mi)', A, A, () => updateDoc(doc(db('alice'), 'players/alice'), { pausedWeeks: [2] })],
   ['mon9', 'Pause vergangene Woche 1', X, A, () => updateDoc(doc(db('alice'), 'players/alice'), { pausedWeeks: [1] })],
   ['mon9', 'Pause 2 Wochen auf einmal', X, X, () => updateDoc(doc(db('alice'), 'players/alice'), { pausedWeeks: [3, 4] })],
-  ['mon9', 'Pause dritte Woche', X, X, async () => { await env.withSecurityRulesDisabled(c => updateDoc(doc(c.firestore(), 'players/alice'), { pausedWeeks: [3, 4] })); return updateDoc(doc(db('alice'), 'players/alice'), { pausedWeeks: [3, 4, 5] }); }],
+  ['mon9', 'Pause dritte Woche', A, A, async () => { await env.withSecurityRulesDisabled(c => updateDoc(doc(c.firestore(), 'players/alice'), { pausedWeeks: [3, 4] })); return updateDoc(doc(db('alice'), 'players/alice'), { pausedWeeks: [3, 4, 5] }); }],
+  ['mon9', 'Pause vierte Woche', X, X, async () => { await env.withSecurityRulesDisabled(c => updateDoc(doc(c.firestore(), 'players/alice'), { pausedWeeks: [3, 4, 5] })); return updateDoc(doc(db('alice'), 'players/alice'), { pausedWeeks: [3, 4, 5, 6] }); }],
   ['mon9', 'Pause Woche 2 zurücknehmen (hat begonnen)', X, A, async () => { await env.withSecurityRulesDisabled(c => updateDoc(doc(c.firestore(), 'players/alice'), { pausedWeeks: [2] })); return updateDoc(doc(db('alice'), 'players/alice'), { pausedWeeks: [] }); }],
   ['mon9', 'Pause Woche 3 zurücknehmen (noch nicht begonnen)', A, A, async () => { await env.withSecurityRulesDisabled(c => updateDoc(doc(c.firestore(), 'players/alice'), { pausedWeeks: [3] })); return updateDoc(doc(db('alice'), 'players/alice'), { pausedWeeks: [] }); }],
   // --- Habits abhaken (Tag 7 = heute) ---

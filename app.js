@@ -22,7 +22,7 @@ const CONFIG = {
   habitFee: 1,        // € pro Woche, in der nicht alle 3 Wochenziele erreicht sind (zählt, sobald die Woche nicht mehr nachgetragen werden kann)
   loserFee: 0.5,      // € für den Letzten im Wochenranking
   habitMaxPts: 4,     // Punkte pro Habit und Woche, wenn ihr Wochenziel erreicht ist (anteilig darunter)
-  pauseWeeks: 2,      // so viele Wochen darf jeder pro Saison pausieren (krank, Urlaub)
+  pauseWeeks: 3,      // so viele Wochen darf jeder pro Saison pausieren (krank, Urlaub); Dez 2026 von 2 auf 3 erhöht
   holdBand: 1,        // Haltephase (Ziel erreicht): volle Waage-Punkte, solange das Wiegen unter dem Ziel bleibt (so viele Prozentpunkte Puffer nach oben)
   weighStartHour: 3,  // Wiegen montags ab 3:00 Uhr …
   deadlineHour: 14,   // … bis 14:00 Uhr

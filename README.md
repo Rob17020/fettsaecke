@@ -49,7 +49,7 @@ Die Werte kommen aus `CONFIG` in [`app.js`](app.js) (Tabelle erzeugt mit `cd tes
 | Wochenletzter (nur wenn nicht alle gleich viele Punkte haben) | 0,50 € |
 | Aussteigen mit erreichtem Ziel | Einsatz zurück, frühere Strafen bleiben |
 
-Saison: 24 Wochen ab 23.11.2026, 6 Etappen à 4 Wochen, bis zu 2 Pausenwochen pro Person. Der Gesamtsieger bekommt den Topf.
+Saison: 24 Wochen ab 23.11.2026, 6 Etappen à 4 Wochen, bis zu 3 Pausenwochen pro Person. Der Gesamtsieger bekommt den Topf.
 <!-- /CONFIG:scoring -->
 
 Alle Regeln mit Beispielen stehen in der App unter **Regeln**.
@@ -111,10 +111,10 @@ Alles steht oben in [`app.js`](app.js) unter `CONFIG`. Die wichtigsten Schlüsse
 | `habitMaxPts` | `4` | Punkte pro Habit und Woche |
 | `challengePts / taskPts / teamPts` | `4 / 10 / 5` | Wochen-Challenge, Extra-Aufgabe, Team-Monat |
 | `einsatz / strafe / habitFee / loserFee` | `20 / 5 / 1 / 0.5` | Geld in Euro (Strafen auch in `reminders/send.mjs`) |
-| `pauseWeeks / holdBand` | `2 / 1` | Pausenwochen pro Saison, Puffer der Haltephase in Prozentpunkten |
+| `pauseWeeks / holdBand` | `3 / 1` | Pausenwochen pro Saison, Puffer der Haltephase in Prozentpunkten |
 | `backfillDays / chooseHours` | `2 / 12` | Tage zum Nachtragen, Stunden für den Wochenletzten |
 | `vapidKey` | (gesetzt) | Web-Push-Schlüssel; leer = Erinnerungen aus |
-| `adminUids / lateMaxDays` | `[] / 7` | Admins (Nachtrag erlauben, wie `ADMINS()` in den Regeln) und längste Nachtrag-Frist in Tagen |
+| `adminUids / lateMaxDays` | `["ek9a9u2DM1O3Q6Lemg4jDOhIfUW2"] / 7` | Admins (Nachtrag erlauben, wie `ADMINS()` in den Regeln) und längste Nachtrag-Frist in Tagen |
 <!-- /CONFIG:config -->
 
 Feste Zahlen in [`firestore.rules`](firestore.rules) (Wochen, Etappen, Zeitfenster, Pausen, Ziel-Band) und `SEASON` in [`reminders/send.mjs`](reminders/send.mjs) müssen dazu passen. Nach Änderungen an `app.js` oder `style.css` die Versionsnummer `?v=` in `index.html` hochzählen, GitHub Pages cacht 10 Minuten.
